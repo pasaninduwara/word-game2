@@ -1,0 +1,51 @@
+$ bun --hot index.ts
+Game WebSocket Service running on port 3003
+Client connected: zGAgbHKPWfBw5948AAAB
+Client connected: UCB-mgR10FdmPtVhAAAD
+Client connected: 9Qo6T8682k5rOwIqAAAF
+Client connected: 104LTnoch_3rWhyAAAAH
+Client connected: -Xnt5gFvB41bcsVYAAAJ
+Client disconnected: UCB-mgR10FdmPtVhAAAD
+Client disconnected: zGAgbHKPWfBw5948AAAB
+Client disconnected: 104LTnoch_3rWhyAAAAH
+Client disconnected: -Xnt5gFvB41bcsVYAAAJ
+Client connected: pq99huwTdW_WspSfAAAL
+Client disconnected: 9Qo6T8682k5rOwIqAAAF
+Client connected: A46nlAStNpEvzs6iAAAN
+Client disconnected: pq99huwTdW_WspSfAAAL
+Game created: FSAL54 by 1772173
+Client connected: Gp5CUMs15uPySedWAAAP
+Client disconnected: A46nlAStNpEvzs6iAAAN
+Game WebSocket Service running on port 3003
+Client connected: Jo2WfEYGhMXJDKjdAAAB
+Client disconnected: Jo2WfEYGhMXJDKjdAAAB
+Client disconnected: Gp5CUMs15uPySedWAAAP
+Client connected: ptDKnhlDO1bkT_h2AAAD
+Client connected: nxhPuDsgSoiSNVqEAAAF
+Client disconnected: ptDKnhlDO1bkT_h2AAAD
+Client connected: 90u1L_r2yWzdpfNKAAAH
+Client disconnected: nxhPuDsgSoiSNVqEAAAF
+Error creating game: 116 | 
+117 | Example:
+118 |   await prisma.$executeRawUnsafe(\`ALTER USER prisma WITH PASSWORD '\${password}'\`)
+119 | 
+120 | More Information: https://pris.ly/d/execute-raw
+121 | `)}var So=({clientMethod:e,activeProvider:r})=>t=>{let n="",i;if(Vn(t))n=t.sql,i={values:Wr(t.values),__prismaRawParameters__:!0};else if(Array.isArray(t)){let[o,...s]=t;n=o,i={values:Wr(s||[]),__prismaRawParameters__:!0}}else switch(r){case"sqlite":case"mysql":{n=t.sql,i={values:Wr(t.values),__prismaRawParameters__:!0};break}case"cockroachdb":case"postgresql":case"postgres":{n=t.text,i={values:Wr(t.values),__prismaRawParameters__:!0};break}case"sqlserver":{n=Vl(t),i={values:Wr(t.values),__prismaRawParameters__:!0};break}default:throw new Error(`The ${r} provider does not support ${e}`)}return i?.values?Ql(`prisma.${e}(${n}, ${i.values})`):Ql(`prisma.${e}(${n})`),{query:n,parameters:i}},Wl={requestArgsToMiddlewareArgs(e){return[e.strings,...e.values]},middlewareArgsToRequestArgs(e){let[r,...t]=e;return new ie(r,t)}},Jl={requestArgsToMiddlewareArgs(e){return[e]},middlewareArgsToRequestArgs(e){return e[0]}};function Ro(e){return function(t,n){let i,o=(s=e)=>{try{return s===void 0||s?.kind==="itx"?i??=Kl(t(s)):K
+
+PrismaClientInitializationError: 
+Invalid `prisma.game.findUnique()` invocation in
+/home/z/my-project/mini-services/game-service/index.ts:117:44
+
+  114 try {
+  115   // Generate unique code
+  116   let code = generateGameCode();
+→ 117   let existingGame = await prisma.game.findUnique(
+Error querying the database: Error code 14: Unable to open the database file
+ clientVersion: "6.19.2",
+  errorCode: undefined,
+  retryable: undefined,
+
+      at handleRequestError (/home/z/my-project/mini-services/game-service/node_modules/@prisma/client/runtime/library.js:121:7568)
+      at handleAndLogRequestError (/home/z/my-project/mini-services/game-service/node_modules/@prisma/client/runtime/library.js:121:6593)
+      at request (/home/z/my-project/mini-services/game-service/node_modules/@prisma/client/runtime/library.js:121:6300)
+

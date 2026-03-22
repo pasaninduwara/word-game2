@@ -1,0 +1,17 @@
+{
+  "name": "වචන ක්‍රීඩාව - Word Game",
+  "short_name": "Word Game",
+  "description": "Multiplayer word game for Telegram",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2481cc",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../../db/custom.db"
+}
+
+// Game Lobby
+model Game {
+  id              String    @id @default(cuid())
+  code            String    @unique  // 6-character alphanumeric code
+  adminId         String    // Telegram user ID of the creator
+  status          String    @default("waiting") // waiting, playing, voting, finished
+  currentRound    Int       @default(1)
+  totalRounds     Int       @default(3)
+  maxPlayers      Int       @default(6)
+  letterMode      String    @default("random") // random, manual
+  currentLetter   String?
+  currentCategory Int       @default(0)
+  countdownEnd    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  players         Player[]
+  rounds          Round[]
+  
+  @@index([code])
+}
+
+// Player in a game
+model Player {
+  id            String    @id @default(cuid())
+  gameId        String
+  telegramId    String    // Telegram user ID
+  username      String?
+  firstName     String
+  lastName      String?
+  photoUrl      String?
+  isOnline      Boolean   @default(true)
+  isDone        Boolean   @default(false)
+  totalScore    Int       @default(0)
+  joinedAt      DateTime  @default(now())
+  
+  game          Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  answers       Answer[]
+  votes         Vote[]
+  
+  @@unique([gameId, telegramId])
+  @@index([gameId])
+}
+
+// Game Round
+model Round {
+  id            String    @id @default(cuid())
+  gameId        String
+  roundNumber   Int
+  letter        String
+  status        String    @default("pending") // pending, playing, countdown, voting, completed
+  startedAt     DateTime?
+  countdownEnd  DateTime?
+  completedAt   DateTime?
+  
+  game          Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  answers       Answer[]
+  
+  @@unique([gameId, roundNumber])
+  @@index([gameId])
+}
+
+// Player answers for each category
+model Answer {
+  id            String    @id @default(cuid())
+  roundId       String
+  playerId      String
+  category      String    // Category index as string (0-5)
+  word          String
+  isValid       Boolean?
+  isDuplicate   Boolean   @default(false)
+  points        Int       @default(0)
+  
+  round         Round     @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  player        Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  votes         Vote[]
+  
+  @@unique([roundId, playerId, category])
+  @@index([roundId])
+}
+
+// Votes on answers
+model Vote {
+  id            String    @id @default(cuid())
+  answerId      String
+  voterId       String    // Player ID of the voter
+  isValid       Boolean   // true = valid (checkmark), false = invalid (cross)
+  
+  answer        Answer    @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  player        Player    @relation(fields: [voterId], references: [id], onDelete: Cascade)
+  
+  @@unique([answerId, voterId])
+  @@index([answerId])
+}
